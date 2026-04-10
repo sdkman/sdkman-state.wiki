@@ -57,11 +57,11 @@ curl -s -X POST https://state.sdkman.io/versions \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "mytool",
-    "version": "1.0.0",
-    "platform": "UNIVERSAL",
-    "distribution": "OPENJDK",
-    "url": "https://example.com/releases/mytool-1.0.0.zip"
+    "candidate": "java",
+    "version": "21.0.3",
+    "platform": "LINUX_X64",
+    "distribution": "TEMURIN",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.3%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.3_9.tar.gz"
   }'
 ```
 
@@ -82,11 +82,11 @@ curl -sf -X POST https://state.sdkman.io/versions \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "mytool",
-    "version": "1.0.0",
-    "platform": "UNIVERSAL",
-    "distribution": "OPENJDK",
-    "url": "https://example.com/releases/mytool-1.0.0.zip"
+    "candidate": "java",
+    "version": "21.0.3",
+    "platform": "LINUX_X64",
+    "distribution": "TEMURIN",
+    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.3%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.3_9.tar.gz"
   }'
 ```
 
@@ -128,11 +128,11 @@ jobs:
             -H "Authorization: Bearer ${{ steps.auth.outputs.token }}" \
             -H "Content-Type: application/json" \
             -d '{
-              "candidate": "mytool",
+              "candidate": "java",
               "version": "${{ github.event.release.tag_name }}",
-              "platform": "UNIVERSAL",
-              "distribution": "OPENJDK",
-              "url": "https://example.com/releases/mytool-${{ github.event.release.tag_name }}.zip"
+              "platform": "LINUX_X64",
+              "distribution": "TEMURIN",
+              "url": "https://github.com/adoptium/temurin21-binaries/releases/download/${{ github.event.release.tag_name }}/OpenJDK21U-jdk_x64_linux_hotspot.tar.gz"
             }'
 ```
 
@@ -165,11 +165,11 @@ For candidates distributed across multiple platforms, authenticate once and publ
               -H "Authorization: Bearer $TOKEN" \
               -H "Content-Type: application/json" \
               -d "{
-                \"candidate\": \"mytool\",
+                \"candidate\": \"java\",
                 \"version\": \"$VERSION\",
                 \"platform\": \"$platform\",
-                \"distribution\": \"OPENJDK\",
-                \"url\": \"https://example.com/releases/mytool-$VERSION-$platform.zip\"
+                \"distribution\": \"TEMURIN\",
+                \"url\": \"https://github.com/adoptium/temurin21-binaries/releases/download/$VERSION/OpenJDK21U-jdk_${platform}.tar.gz\"
               }"
             echo "Published $platform"
           done
@@ -186,10 +186,10 @@ curl -sf -X DELETE https://state.sdkman.io/versions \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "mytool",
-    "version": "1.0.0",
-    "platform": "UNIVERSAL",
-    "distribution": "OPENJDK"
+    "candidate": "java",
+    "version": "21.0.3",
+    "platform": "LINUX_X64",
+    "distribution": "TEMURIN"
   }'
 ```
 
@@ -200,9 +200,10 @@ curl -sf -X DELETE https://state.sdkman.io/versions/tags \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "mytool",
+    "candidate": "java",
     "tag": "latest",
-    "platform": "UNIVERSAL"
+    "distribution": "TEMURIN",
+    "platform": "LINUX_X64"
   }'
 ```
 
@@ -218,22 +219,6 @@ curl -sf -X DELETE https://state.sdkman.io/versions/tags \
 | `403`  | Token valid but not authorised for this candidate |
 | `404`  | Resource not found |
 | `429`  | Rate limit exceeded on login (5 attempts/min per IP) |
-
----
-
-## Platforms
-
-| Platform | Identifier |
-|----------|-----------|
-| Linux x86_64 | `LINUX_X64` |
-| Linux x86 | `LINUX_X32` |
-| Linux ARM 64-bit | `LINUX_ARM64` |
-| Linux ARM 32-bit (hard float) | `LINUX_ARM32HF` |
-| Linux ARM 32-bit (soft float) | `LINUX_ARM32SF` |
-| macOS x86_64 | `MAC_X64` |
-| macOS ARM (Apple Silicon) | `MAC_ARM64` |
-| Windows x86_64 | `WINDOWS_X64` |
-| Platform-independent | `UNIVERSAL` |
 
 ---
 
