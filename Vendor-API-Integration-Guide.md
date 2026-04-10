@@ -222,6 +222,31 @@ curl -sf -X DELETE https://state.sdkman.io/versions/tags \
 
 ---
 
+## Coming Soon: sdkman-release-action
+
+The manual curl-based workflow described above is an **interim integration path**. We are retrofitting the [`sdkman-release-action`](https://github.com/sdkman/sdkman-release-action) to handle JWT authentication transparently under the hood.
+
+Once available, your GitHub Actions workflow will simplify to something like:
+
+```yaml
+      - name: Publish to SDKMAN!
+        uses: sdkman/sdkman-release-action@main
+        with:
+          email: ${{ secrets.SDKMAN_VENDOR_EMAIL }}
+          password: ${{ secrets.SDKMAN_VENDOR_PASSWORD }}
+          candidate: java
+          version: ${{ github.event.release.tag_name }}
+          platform: LINUX_X64
+          distribution: TEMURIN
+          url: https://example.com/releases/java-21.0.3.tar.gz
+```
+
+No manual token management, no curl. The action will handle login, token lifecycle, and error handling for you.
+
+Watch the [sdkman-release-action](https://github.com/sdkman/sdkman-release-action) repo for updates.
+
+---
+
 ## Need Help?
 
 Join the SDKMAN! community on [Discord](https://discord.gg/sdkman) - head to the `#vendors` channel.
