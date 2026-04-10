@@ -43,7 +43,7 @@ curl -s -X POST https://state.sdkman.io/login \
 | Status | Meaning |
 |--------|---------|
 | `401`  | Invalid credentials |
-| `429`  | Rate limit exceeded (5 attempts/min) — wait and retry |
+| `429`  | Rate limit exceeded (5 attempts/min) - wait and retry |
 
 ### Step 2: Use the Token
 
@@ -69,7 +69,7 @@ curl -s -X POST https://state.sdkman.io/versions \
 
 ### Step 3: Handle Token Expiry
 
-Tokens expire after **10 minutes**. There are no refresh tokens — simply request a new one:
+Tokens expire after **10 minutes**. There are no refresh tokens - simply request a new one:
 
 ```bash
 # Full example: login, capture token, publish
@@ -96,8 +96,8 @@ curl -sf -X POST https://state.sdkman.io/versions \
 
 Store your credentials as repository secrets:
 
-- `SDKMAN_VENDOR_EMAIL` — your vendor email
-- `SDKMAN_VENDOR_PASSWORD` — your vendor password
+- `SDKMAN_VENDOR_EMAIL` - your vendor email
+- `SDKMAN_VENDOR_PASSWORD` - your vendor password
 
 ### Example Workflow
 
@@ -224,4 +224,4 @@ curl -sf -X DELETE https://state.sdkman.io/versions/tags \
 
 ## Need Help?
 
-Join the SDKMAN! community on [Discord](https://discord.gg/sdkman) — head to the `#vendors` channel.
+Join the SDKMAN! community on [Discord](https://discord.gg/sdkman) - head to the `#vendors` channel.
