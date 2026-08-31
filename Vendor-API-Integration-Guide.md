@@ -57,13 +57,14 @@ curl -s -X POST https://state.sdkman.io/versions \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "java",
-    "version": "21.0.3",
-    "platform": "LINUX_X64",
-    "distribution": "TEMURIN",
-    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.3%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.3_9.tar.gz"
+    "candidate": "gradle",
+    "version": "9.7.1",
+    "platform": "UNIVERSAL",
+    "url": "https://services.gradle.org/distributions/gradle-9.7.1-all.zip"
   }'
 ```
+
+> Most candidates ship a single, platform-independent distribution — use `"platform": "UNIVERSAL"` and omit `distribution` (that field is Java-specific, for vendors like `TEMURIN` or `CORRETTO`). See [Universal Releases](#universal-releases) vs [Multi-Platform Releases](#multi-platform-releases) below for when each applies.
 
 **Success:** `204 No Content`
 
@@ -82,11 +83,10 @@ curl -sf -X POST https://state.sdkman.io/versions \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "java",
-    "version": "21.0.3",
-    "platform": "LINUX_X64",
-    "distribution": "TEMURIN",
-    "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.3%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.3_9.tar.gz"
+    "candidate": "gradle",
+    "version": "9.7.1",
+    "platform": "UNIVERSAL",
+    "url": "https://services.gradle.org/distributions/gradle-9.7.1-all.zip"
   }'
 ```
 
@@ -99,7 +99,9 @@ Store your credentials as repository secrets:
 - `SDKMAN_VENDOR_EMAIL` - your vendor email
 - `SDKMAN_VENDOR_PASSWORD` - your vendor password
 
-### Example Workflow
+### Universal Releases
+
+Most candidates (Gradle, Maven, Ant, SBT, and the like) ship a single, platform-independent archive. Publish once with `platform: UNIVERSAL` and no `distribution`:
 
 ```yaml
 name: Publish to SDKMAN!
@@ -128,11 +130,10 @@ jobs:
             -H "Authorization: Bearer ${{ steps.auth.outputs.token }}" \
             -H "Content-Type: application/json" \
             -d '{
-              "candidate": "java",
+              "candidate": "gradle",
               "version": "${{ github.event.release.tag_name }}",
-              "platform": "LINUX_X64",
-              "distribution": "TEMURIN",
-              "url": "https://github.com/adoptium/temurin21-binaries/releases/download/${{ github.event.release.tag_name }}/OpenJDK21U-jdk_x64_linux_hotspot.tar.gz"
+              "platform": "UNIVERSAL",
+              "url": "https://services.gradle.org/distributions/gradle-${{ github.event.release.tag_name }}-all.zip"
             }'
 ```
 
@@ -140,7 +141,7 @@ jobs:
 
 ### Multi-Platform Releases
 
-For candidates distributed across multiple platforms, authenticate once and publish each platform:
+For candidates distributed across multiple platforms (e.g. Java, where each vendor ships separate binaries per OS/architecture), authenticate once and publish each platform:
 
 ```yaml
       - name: Authenticate
@@ -186,10 +187,9 @@ curl -sf -X DELETE https://state.sdkman.io/versions \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "java",
-    "version": "21.0.3",
-    "platform": "LINUX_X64",
-    "distribution": "TEMURIN"
+    "candidate": "gradle",
+    "version": "9.7.1",
+    "platform": "UNIVERSAL"
   }'
 ```
 
@@ -200,10 +200,9 @@ curl -sf -X DELETE https://state.sdkman.io/versions/tags \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "candidate": "java",
+    "candidate": "gradle",
     "tag": "latest",
-    "distribution": "TEMURIN",
-    "platform": "LINUX_X64"
+    "platform": "UNIVERSAL"
   }'
 ```
 
@@ -234,11 +233,10 @@ Once available, your GitHub Actions workflow will simplify to something like:
         with:
           email: ${{ secrets.SDKMAN_VENDOR_EMAIL }}
           password: ${{ secrets.SDKMAN_VENDOR_PASSWORD }}
-          candidate: java
+          candidate: gradle
           version: ${{ github.event.release.tag_name }}
-          platform: LINUX_X64
-          distribution: TEMURIN
-          url: https://example.com/releases/java-21.0.3.tar.gz
+          platform: UNIVERSAL
+          url: https://example.com/releases/gradle-9.7.1-all.zip
 ```
 
 No manual token management, no curl. The action will handle login, token lifecycle, and error handling for you.
