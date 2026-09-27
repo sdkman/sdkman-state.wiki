@@ -2,10 +2,20 @@
 
 The SDKMAN! State API - the next-generation backend for managing SDK candidate versions, distributions, and vendor integrations.
 
-## Documentation
+## For vendors
 
-- **[Vendor API Integration Guide](Vendor-API-Integration-Guide)** - How to authenticate and publish SDK versions using JWT tokens, with curl and GitHub Actions examples.
-- **[API Reference](API-Reference)** - Endpoint overview, Swagger UI, and OpenAPI specification.
+New here? Start with **[Vendor Onboarding](Vendor-Onboarding)** - who qualifies, and how to get set up.
+
+- **[Vendor Onboarding](Vendor-Onboarding)** - who qualifies and how to get an account.
+- **[Vendor API Integration Guide](Vendor-API-Integration-Guide)** - authenticate (JWT) and publish versions, with curl and GitHub Actions examples.
+- **[Well-formed SDK Archives](Well-formed-SDK-Archives)** - how to lay out your distribution archive.
+- **[Platform and Distribution Reference](Platform-and-Distribution-Reference)** - the accepted platform and distribution values.
+- **[Tags, latest and default](Tags-and-Defaults)** - how the default/stable version works.
+- **[Migrating from the old Vendor API](Migrating-from-the-old-Vendor-API)** - if you used the old Consumer-Key API.
+
+## API reference
+
+- **[API Reference](API-Reference)** - endpoint overview, Swagger UI, and OpenAPI specification.
 
 ## Quick Links
 
