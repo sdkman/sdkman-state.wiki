@@ -72,16 +72,38 @@ SDKMAN! registry (this is what drives `sdk list`).
   characters (e.g. `gradle`, `springboot`). This is what users type:
   `sdk install <identifier>`.
 - **Display name** - e.g. `Gradle`, `Spring Boot`.
-- **Description** - one to three sentences, starting with the product name and
-  ending with a full stop. Factual, no marketing or exclamation marks. It shows
-  in full in `sdk list` (wrapped at 80 columns), so aim for 2-5 lines; keep it to
-  a single paragraph of plain ASCII.
+- **Description** - a short paragraph saying what your SDK is and does. See
+  [Writing the description](#writing-the-description) below.
 - **Website URL** - an `https://` link to your project's homepage.
 
 We'll register the candidate and set up your vendor account in one go.
 
 > **Coming soon:** a self-service, YAML-based workflow for candidate and version
 > updates is planned to replace this manual step. Until then, email is the way.
+
+### Writing the description
+
+The description shows in full in `sdk list`, wrapped at 80 columns, so its
+length is how many lines a user reads. Every candidate follows the same house
+style:
+
+- **Open with the product name.** `Micronaut is...`, not `A framework that...`.
+- **One to three sentences**, which comes out at 2-5 lines in `sdk list`. Three
+  lines is typical.
+- **End with a full stop.** No exclamation marks.
+- **Stick to the facts.** Say what it is and what it does. Skip the marketing,
+  first-person voice (`we`, `our`), and `Name - tagline` titles.
+- **Plain ASCII, one paragraph.** Line breaks are joined, and `™`, `®`, `(tm)`
+  and `(R)` are removed.
+
+For example:
+
+> Micronaut is an open source microservice framework for the JVM. It resolves
+> dependency injection and configuration at compile time, giving fast startup
+> and a low memory footprint.
+
+We may edit a description to fit this style before registering it, keeping
+your factual claims intact.
 
 ---
 
