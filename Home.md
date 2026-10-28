@@ -13,6 +13,10 @@ New here? Start with **[Vendor Onboarding](Vendor-Onboarding)** - who qualifies,
 - **[Tags, latest and default](Tags-and-Defaults)** - how the default/stable version works.
 - **[Migrating from the old Vendor API](Migrating-from-the-old-Vendor-API)** - if you used the old Consumer-Key API.
 
+## For community contributors
+
+Not the vendor of an SDK, but want to add a candidate or publish new versions? Use **[sdkman-contrib](https://github.com/sdkman/sdkman-contrib)**: write one small YAML file with the `contrib` tool and open a pull request. Its [README](https://github.com/sdkman/sdkman-contrib#readme) is the full guide. It replaces the retired `sdkman-db-migrations` repository.
+
 ## API reference
 
 - **[API Reference](API-Reference)** - endpoint overview, Swagger UI, and OpenAPI specification.
