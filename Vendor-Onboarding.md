@@ -65,8 +65,12 @@ you know.
 Before any versions can be published, the candidate itself must exist in the
 SDKMAN! registry (this is what drives `sdk list`).
 
-**For now, new candidates are created by hand.** Email
-**[info@sdkman.io](mailto:info@sdkman.io)** with:
+New candidates are registered through **[sdkman-contrib](https://github.com/sdkman/sdkman-contrib)**.
+Install the `contrib` tool (`sdk install contrib`), run
+`contrib new register <identifier>` in a fork of sdkman-contrib, fill in the
+file, run `contrib check`, and open a pull request. The
+[README](https://github.com/sdkman/sdkman-contrib#readme) has the full steps. The
+registration needs:
 
 - **Candidate identifier** - lowercase, letters and digits only, max 20
   characters (e.g. `gradle`, `springboot`). This is what users type:
@@ -76,10 +80,9 @@ SDKMAN! registry (this is what drives `sdk list`).
   [Writing the description](#writing-the-description) below.
 - **Website URL** - an `https://` link to your project's homepage.
 
-We'll register the candidate and set up your vendor account in one go.
-
-> **Coming soon:** a self-service, YAML-based workflow for candidate and version
-> updates is planned to replace this manual step. Until then, email is the way.
+Once the registration is merged and applied, the candidate exists in SDKMAN!.
+Then follow [Getting started as a vendor](#getting-started-as-a-vendor) to get
+the vendor account you'll publish your releases with.
 
 ### Writing the description
 
@@ -112,8 +115,8 @@ your factual claims intact.
 1. **Request access.** Join us on [Discord](https://discord.gg/sdkman) and start
    a new thread in the **#vendors** channel introducing your project: what it is,
    who's behind it, and what you'd like to publish. If your candidate doesn't
-   exist yet, see [Requesting a new candidate](#requesting-a-new-candidate) first.
-   Prefer email? Reach us at [info@sdkman.io](mailto:info@sdkman.io).
+   exist yet, register it first (see
+   [Requesting a new candidate](#requesting-a-new-candidate)). Prefer email? Reach us at [info@sdkman.io](mailto:info@sdkman.io).
 2. **Share a public PGP key.** Our preferred way to deliver credentials securely
    is encrypted over PGP. Sending an
    [armoured public PGP key](https://www.gnupg.org/gph/en/manual/x56.html)
