@@ -94,6 +94,10 @@ curl -sf -X POST https://state.sdkman.io/versions \
 
 ## Integration with GitHub Actions
 
+> **Recommended:** use [`sdkman-release-action`](#using-sdkman-release-action-recommended)
+> below. It handles login and the token for you. The raw `curl` steps in this
+> section are for pipelines that can't use the action.
+
 Store your credentials as repository secrets:
 
 - `SDKMAN_VENDOR_EMAIL` - your vendor email
@@ -141,7 +145,7 @@ jobs:
 
 ### Multi-Platform Releases
 
-For candidates distributed across multiple platforms (e.g. Java, where each vendor ships separate binaries per OS/architecture), authenticate once and publish each platform:
+For candidates that ship separate binaries per OS/architecture, authenticate once and publish each platform. (Java is not published this way: Java versions come from the Foojay DISCO integration.)
 
 ```yaml
       - name: Authenticate
@@ -166,11 +170,10 @@ For candidates distributed across multiple platforms (e.g. Java, where each vend
               -H "Authorization: Bearer $TOKEN" \
               -H "Content-Type: application/json" \
               -d "{
-                \"candidate\": \"java\",
+                \"candidate\": \"my-tool\",
                 \"version\": \"$VERSION\",
                 \"platform\": \"$platform\",
-                \"distribution\": \"TEMURIN\",
-                \"url\": \"https://github.com/adoptium/temurin21-binaries/releases/download/$VERSION/OpenJDK21U-jdk_${platform}.tar.gz\"
+                \"url\": \"https://github.com/myorg/my-tool/releases/download/$VERSION/my-tool-${platform}.zip\"
               }"
             echo "Published $platform"
           done
@@ -221,27 +224,27 @@ curl -sf -X DELETE https://state.sdkman.io/versions/tags \
 
 ---
 
-## Coming Soon: sdkman-release-action
+## Using sdkman-release-action (recommended)
 
-The manual curl-based workflow described above is an **interim integration path**. We are retrofitting the [`sdkman-release-action`](https://github.com/sdkman/sdkman-release-action) to handle JWT authentication transparently under the hood.
-
-Once available, your GitHub Actions workflow will simplify to something like:
+[`sdkman-release-action`](https://github.com/sdkman/sdkman-release-action) `v1` publishes to the State API. It logs in with your vendor email and password, handles the token, and fails the step with a clear message if login or publish goes wrong. No `curl`, no token management.
 
 ```yaml
       - name: Publish to SDKMAN!
-        uses: sdkman/sdkman-release-action@main
+        uses: sdkman/sdkman-release-action@v1
         with:
           email: ${{ secrets.SDKMAN_VENDOR_EMAIL }}
           password: ${{ secrets.SDKMAN_VENDOR_PASSWORD }}
-          candidate: gradle
+          candidate: my-tool
           version: ${{ github.event.release.tag_name }}
-          platform: UNIVERSAL
-          url: https://example.com/releases/gradle-9.7.1-all.zip
+          url: https://github.com/myorg/my-tool/releases/download/${{ github.event.release.tag_name }}/my-tool-${{ github.event.release.tag_name }}.zip
+          tags: stable, latest
 ```
 
-No manual token management, no curl. The action will handle login, token lifecycle, and error handling for you.
+- `platform` defaults to `UNIVERSAL`. For platform-specific builds, run one step per platform (e.g. `platform: LINUX_X64`).
+- `tags`: use `stable, latest` for a release that should become the default, and `latest` only for a pre-release so the default stays put. Sending tags replaces the version's tag set; leave `tags` out to keep existing tags. See [Tags, `latest` and the Default Version](https://github.com/sdkman/sdkman-state/wiki/Tags-and-Defaults).
+- Optional inputs: `checksum-md5`, `checksum-sha-256`, `checksum-sha-512`, `visible`.
 
-Watch the [sdkman-release-action](https://github.com/sdkman/sdkman-release-action) repo for updates.
+Publishing is an upsert, so re-running a job for the same release overwrites it instead of failing. The full list of inputs is in the action's [README](https://github.com/sdkman/sdkman-release-action#inputs).
 
 ---
 

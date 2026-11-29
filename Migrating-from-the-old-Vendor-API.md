@@ -152,8 +152,9 @@ SDKMAN! now announces on Mastodon and Bluesky through its own release pipeline.
 - The **Gradle** and **Maven** vendor plugins targeted the old API and are
   effectively retired. Don't build new integrations on them.
 - The **[sdkman-release-action](https://github.com/sdkman/sdkman-release-action)**
-  currently still uses the old auth; it's being retrofitted to handle JWT
-  transparently. Until that lands, use the `curl`-based flow in the
+  targets the State API from `v1` onwards: it logs in with your vendor email
+  and password and handles the JWT for you. Switch to `sdkman/sdkman-release-action@v1`;
+  `v0` still uses the old auth. See the
   [Integration Guide](https://github.com/sdkman/sdkman-state/wiki/Vendor-API-Integration-Guide).
 
 ---
