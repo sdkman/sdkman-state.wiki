@@ -19,7 +19,7 @@ guide instead.
 | **Auth** | `Consumer-Key` + `Consumer-Token` headers on every call | `POST /login` → short-lived JWT bearer token (10 min) |
 | **Publish a version** | `POST /release` | `POST /versions` |
 | **Remove a version** | `DELETE /release` | `DELETE /versions` |
-| **Set default** | `PUT /default` | Assign the `lts` tag (no dedicated call) |
+| **Set default** | `PUT /default` | Assign the `stable` tag (no dedicated call) |
 | **Announce** | `POST /announce/struct` (X/Twitter + broadcast) | *Removed* - see below |
 | **Multi-vendor Java** | `$version-$vendor` string (`11.0.10-zulu`) | Separate `distribution` field |
 | **Platform names** | `LINUX_64`, `MAC_OSX`, … | `LINUX_X64`, `MAC_X64`, … |
@@ -82,13 +82,22 @@ archive (it's no longer implicit). Success is `204 No Content`.
 
 ## Setting the default
 
-The old `PUT /default` call is gone. The default is now **derived from the `lts`
+The old `PUT /default` call is gone. The default is now **derived from the `stable`
 tag** - assign it to the version you want as default:
 
 ```bash
 curl -sf -X POST https://state.sdkman.io/versions/tags \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"candidate":"groovy","version":"2.4.2","platform":"UNIVERSAL","tag":"lts"}'
+  -d '{"candidate":"groovy","version":"2.4.2","platform":"UNIVERSAL","tag":"stable"}'
+```
+
+`lts` is no longer accepted for non-Java candidates. The only other tag is
+`latest`, for your newest release, and it doesn't affect the default:
+
+```bash
+curl -sf -X POST https://state.sdkman.io/versions/tags \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"candidate":"groovy","version":"2.4.2","platform":"UNIVERSAL","tag":"latest"}'
 ```
 
 See [Tags, `latest` & the Default Version](https://github.com/sdkman/sdkman-state/wiki/Tags-and-Defaults)
