@@ -50,8 +50,9 @@ curl -sf -X POST https://state.sdkman.io/versions \
 Tokens last **10 minutes** and there are no refresh tokens - just log in again.
 Login is rate-limited (5 attempts/min per IP, returning `429`).
 
-Your existing `Consumer-Key`/`Consumer-Token` credentials no longer work. You'll
-be issued a vendor email + password during onboarding.
+Your existing `Consumer-Key`/`Consumer-Token` credentials keep working on the old
+API until it is switched off on **31 January 2027**, but they don't work on the
+State API. You'll be issued a vendor email + password during onboarding.
 
 ---
 
