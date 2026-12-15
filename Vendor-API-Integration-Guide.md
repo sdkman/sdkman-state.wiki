@@ -250,4 +250,4 @@ Publishing is an upsert, so re-running a job for the same release overwrites it 
 
 ## Need Help?
 
-Join the SDKMAN! community on [Discord](https://discord.gg/sdkman) - head to the `#vendors` channel.
+Join the SDKMAN! community on [Discord](https://discord.gg/y9mVJYVyu4) - head to the `#vendors` channel.

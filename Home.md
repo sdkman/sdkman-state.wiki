@@ -29,4 +29,4 @@ Not the vendor of an SDK, but want to add a candidate or publish new versions? U
 | OpenAPI Spec | [`/openapi/documentation.yaml`](https://state.sdkman.io/openapi/documentation.yaml) |
 | Source Code | [github.com/sdkman/sdkman-state](https://github.com/sdkman/sdkman-state) |
 | SDKMAN! Website | [sdkman.io](https://sdkman.io) |
-| Discord | [discord.gg/sdkman](https://discord.gg/sdkman) |
+| Discord | [discord.gg/y9mVJYVyu4](https://discord.gg/y9mVJYVyu4) |

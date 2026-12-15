@@ -27,7 +27,7 @@ usually means DISCO hasn't picked it up yet - raise it with the
 vendor.
 
 Want to add a **new JDK distribution** to SDKMAN!? Come and talk to us in the
-**#vendors** channel on [Discord](https://discord.gg/sdkman) and we'll help you
+**#vendors** channel on [Discord](https://discord.gg/y9mVJYVyu4) and we'll help you
 get it onboarded.
 
 ### 📦 Vendor-managed candidates: use the API
@@ -55,7 +55,7 @@ Tools with no connection to the JVM universe are **out of scope** - for example
 Go, Rust, Node.js, Python, or Ruby toolchains. They're excellent tools; they
 just belong with ecosystem-specific managers rather than SDKMAN!. If you're not
 sure which side of the line your project falls on, ask in the **#vendors**
-channel on [Discord](https://discord.gg/sdkman) before applying and we'll let
+channel on [Discord](https://discord.gg/y9mVJYVyu4) before applying and we'll let
 you know.
 
 ---
@@ -112,7 +112,7 @@ your factual claims intact.
 
 ## Getting started as a vendor
 
-1. **Request access.** Join us on [Discord](https://discord.gg/sdkman) and start
+1. **Request access.** Join us on [Discord](https://discord.gg/y9mVJYVyu4) and start
    a new thread in the **#vendors** channel introducing your project: what it is,
    who's behind it, and what you'd like to publish. If your candidate doesn't
    exist yet, register it first (see
@@ -141,5 +141,5 @@ your factual claims intact.
 - **[Migrating from the old Vendor API](https://github.com/sdkman/sdkman-state/wiki/Migrating-from-the-old-Vendor-API)** - if you were on the old Consumer-Key API
 - **[API Reference](https://github.com/sdkman/sdkman-state/wiki/API-Reference)** - Swagger UI + OpenAPI spec
 
-Questions? The **#vendors** channel on [Discord](https://discord.gg/sdkman) is
+Questions? The **#vendors** channel on [Discord](https://discord.gg/y9mVJYVyu4) is
 the fastest way to reach us.

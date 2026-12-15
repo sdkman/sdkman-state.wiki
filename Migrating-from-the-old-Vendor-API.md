@@ -161,4 +161,4 @@ SDKMAN! now announces on Mastodon and Bluesky through its own release pipeline.
 ---
 
 Stuck mid-migration? Ask in the **#vendors** channel on
-[Discord](https://discord.gg/sdkman) - happy to help.
+[Discord](https://discord.gg/y9mVJYVyu4) - happy to help.
